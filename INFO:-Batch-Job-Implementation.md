@@ -76,8 +76,55 @@ Code used to create json representations of the batch execution log are located 
 
 Code used to create an API to list and execute import jobs is located at: [edu.harvard.iq.dataverse.batch.api](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/api).
 
-
 Integration tests are located at: [edu.harvard.iq.dataverse.filesystem.FileRecordJobIT](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/test/java/edu/harvard/iq/dataverse/api/filesystem/FileRecordJobIT.java)
+
+## Additions to core Dataverse classes:
+
+### [1. DataFileServiceBean](https://github.com/sbgrid/sbgrid-dataverse/blob/develop/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/DataFileServiceBean.java#L157)
+
+Adds a method to locate DataFiles by storageId and DatasetVersion:
+
+```java
+    public DataFile findByStorageIdandDatasetVersion(String storageId, DatasetVersion dv) {
+        try {
+            Query query = em.createNativeQuery("select o.id from datafile o, filemetadata m " +
+                    "where o.filesystemname = '" + storageId + "' and o.id = m.datafile_id and m.datasetversion_id = " +
+                    dv.getId() + "");
+            query.setMaxResults(1);
+            if (query.getResultList().size() < 1) {
+                return null;
+            } else {
+                return findCheapAndEasy((Long) query.getSingleResult());
+            }
+        } catch (Exception e) {
+            System.out.println("Error finding datafile by storageID and DataSetVersion: " + e.getMessage());
+            return null;
+        }
+    }
+```
+### [2. UserNotification](https://github.com/sbgrid/sbgrid-dataverse/blob/develop/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/UserNotification.java)
+
+Adds new notification types: FILESYSTEMIMPORT, CHECKSUMIMPORT, CHECKSUMFAIL
+
+```java
+    public enum Type {
+        ASSIGNROLE, 
+        REVOKEROLE, 
+        CREATEDV, 
+        CREATEDS, 
+        CREATEACC, 
+        MAPLAYERUPDATED, 
+        SUBMITTEDDS, 
+        RETURNEDDS, 
+        PUBLISHEDDS, 
+        REQUESTFILEACCESS, 
+        GRANTFILEACCESS, 
+        REJECTFILEACCESS, 
+        FILESYSTEMIMPORT, 
+        CHECKSUMIMPORT, 
+        CHECKSUMFAIL
+    };
+```
 
 # Starting a job from code
 
