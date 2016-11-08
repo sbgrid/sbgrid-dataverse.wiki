@@ -98,7 +98,140 @@ Depositing users are notified in Dataverse about the status of their dataset imp
 
 Example:
 
+[[images/notification.png]]
+
+## Action logs
+
+Dataverse action log entries are created that contain a copy of the job report in text format in the actionLog table’s info column:
+
+```
+Job Report:
+===========
+Status: COMPLETED
+Parameters:
+  Name = 120-filesystemimport
+  Execution Id = 8ba9806d-6e37-4ae7-8daf-e717b357db36
+  Data source = /data/dv-files/10.15785/SBGRID/120
+  Skip = 0
+  Limit = N/A
+  Timeout = N/A
+  Strict mode = false
+  Silent mode = true
+  Keep alive = false
+  Jmx mode = false
+Metrics:
+  Start time = 2016-05-16 12:00:28
+  End time = 2016-05-16 12:00:40
+  Duration = 12664ms
+  Total count = 963
+  Skipped count = 0 (0.0%)
+  Filtered count = 1 (0.10384216%)
+  Error count = 0 (0.0%)
+  Success count = 962 (99.89616%)
+  Record processing time average = 13.150571ms
+Result: N/A
+```
+The actionType for the action log record is “Command” and the actionSubType is either “[job-execution-id]-filesystemimport” or “[job-execution-id]-checksumimport”
+
+***Note***: This can log may be truncated since the column is constrained to 1024 characters.
+
+## JSON log files
+
+JSON log files are also generated and saved to: /usr/local/glassfish4/glassfish/domains/domain1/logs/batch-jobs/
+
+Example:
 
 
+```json
+{  
+   "id":119,
+   "name":"FileSystemImportJob",
+   "status":"COMPLETED",
+   "exitStatus":"COMPLETED",
+   "createTime":1472145902194,
+   "endTime":1472145902785,
+   "lastUpdateTime":1472145902212,
+   "startTime":1472145902212,
+   "properties":{  
+      "userId":"dataverseAdmin",
+      "datasetId":"doi:10.5072/FK2/EYVJSM"
+   },
+   "steps":[  
+      {  
+         "id":233,
+         "name":"import-files",
+         "status":"COMPLETED",
+         "exitStatus":"COMPLETED",
+         "endTime":1472145902339,
+         "startTime":1472145902218,
+         "metrics":{  
+            "write_skip_count":0,
+            "commit_count":1,
+            "process_skip_count":0,
+            "read_skip_count":0,
+            "write_count":9,
+            "rollback_count":0,
+            "filter_count":0,
+            "read_count":9
+         },
+         "persistentUserData":null
+      },
+      {  
+         "id":234,
+         "name":"import-checksums",
+         "status":"COMPLETED",
+         "exitStatus":"FAILED",
+         "endTime":1472145902776,
+         "startTime":1472145902343,
+         "metrics":{  
+            "write_skip_count":0,
+            "commit_count":2,
+            "process_skip_count":0,
+            "read_skip_count":0,
+            "write_count":9,
+            "rollback_count":0,
+            "filter_count":2,
+            "read_count":11
+         },
+         "persistentUserData":"FAILED: missing data files [.DS_Store, G08_trj/.DS_Store] "
+      }
+   ]
+}
+```
 
+## Job status API
+
+After a job is started, a particular job status can be polled using this API: https://dv.sbgrid.org/api/batch/job/{job-execution-id}
+
+It returns a json response identical to the files in the batch-jobs folder.
+
+## Glassfish admin server console
+
+Jobs can be monitored via the Glassfish Admin Server:
+
+[[images/glassfish-batch-job-executions.png]]
+
+Individual job steps can be monitored as well:
+
+[[images/glassfish-batch-job-execution-steps.png]]
+
+## Glassfish command line
+
+To view the list of batch jobs, open a terminal window and run the following command:
+
+```
+asadmin list-batch-jobs -l
+```
+
+To view batch job executions run the following command:
+
+```
+asadmin list-batch-job-executions -l
+```
+
+To view the job steps of a particular job, run the following command:
+
+```
+asadmin list-batch-job-steps -l {job-execution-id}
+```
 
