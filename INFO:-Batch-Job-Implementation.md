@@ -1,11 +1,17 @@
 # Overview
 [JSR 352: Batch Applications for the Java Platform](https://jcp.org/en/jsr/detail?id=352)
 
-
 JSR 352 is part of the Java EE 7 platform and defines the programming model for batch applications plus a runtime to run and manage batch jobs.
 
-
 GlassFish 4.0 is the reference implementation (RI) for the Java EE 7 specification and contains the RI for JSR 352. The source code for this RI (JBatch) can be found on github.
+
+# Constraints
+
+Currently, the file import jobs have the following constraints:
+
+1. Must be run by a user with Permission.AddDataset on the dataset
+2. Dataset must be in DatasetVersion.VersionState.DRAFT 
+3. If run more than once, only new files will be added. Nothing is updated or deleted.
 
 # Job specification XML
 The file system import batch job is described in an XML file located at: src/main/resources/META-INF/batch-jobs/FileSystemImportJob.xml
