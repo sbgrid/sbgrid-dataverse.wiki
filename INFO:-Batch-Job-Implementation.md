@@ -72,3 +72,33 @@ Code used to create an API to list and execute import jobs is located at: [edu.h
 
 
 Integration tests are located at: [edu.harvard.iq.dataverse.filesystem.FileRecordJobIT](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/test/java/edu/harvard/iq/dataverse/api/filesystem/FileRecordJobIT.java)
+
+# Starting a job from code
+
+```java
+// set the required properties
+Properties props = new Properties();
+props.setProperty("datasetId", dataset.getGlobalId());
+// create a job operator
+JobOperator jo = BatchRuntime.getJobOperator();
+// run a job (using an id in a job xml file) and return the job execution ID
+long jid = jo.start("FileSystemImportJob", props);
+```
+# Starting a job from the API
+
+```
+http://localhost:8080/api/import/dataset/files?datasetId=doi%3A10.5072%2FFK2%2FBJOYZV&key=mykey
+```
+
+# Monitoring jobs
+
+## User notifications
+
+Depositing users are notified in Dataverse about the status of their dataset imports after checksum validation has been called by the DCM implementation).
+
+Example:
+
+
+
+
+
