@@ -8,7 +8,7 @@
 
 * Run the [integration tests](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/test/java/edu/harvard/iq/dataverse/api/filesystem/FileRecordJobIT.java): `mvn test -Dtest=FileRecordJobIT  -DfailIfNoTests=false`
 
-* Note: if you produce failed tests because the job status polling has timed out: 
+* Note: if you sporadically produce failed tests because the job status polling has timed out: 
     ```json
     JOB JSON {"id":3,"name":"FileSystemImportJob","status":"COMPLETED","exitStatus":"COMPLETED","createTime":1478797187875,"endTime":1478797188104,"lastUpdateTime":1478797188104,"startTime":1478797187877,"properties":{"userId":"b186b948","datasetId":"doi:10.5072/FK2/R3QAAE","mode":"MERGE"},"steps":[{"id":5,"name":"import-files","status":"COMPLETED","exitStatus":"COMPLETED","endTime":1478797188006,"startTime":1478797187909,"metrics":{"write_skip_count":0,"commit_count":1,"process_skip_count":0,"read_skip_count":0,"write_count":2,"rollback_count":0,"filter_count":0,"read_count":2},"persistentUserData":null},{"id":6,"name":"import-checksums","status":"COMPLETED","exitStatus":"COMPLETED","endTime":1478797188085,"startTime":1478797188015,"metrics":{"write_skip_count":0,"commit_count":1,"process_skip_count":0,"read_skip_count":0,"write_count":2,"rollback_count":0,"filter_count":0,"read_count":2},"persistentUserData":null}]}
     API: /api/datasets/:persistentId?persistentId=doi:10.5072/FK2/R3QAAE
@@ -39,8 +39,10 @@
 
 * Move your test dataset files into the dataverse data directory, within the new dataset folder (e.g., /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/MVKMO8)
 
-* Execute an import job using the API: `curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-key' 'http://localhost:8080/api/import/datasets/files/10.5072/FK2/MVKMO8?mode=MERGE'
-`
+* Execute an import job using the API: 
+    ```
+    curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-key' 'http://localhost:8080/api/import/datasets/files/10.5072/FK2/MVKMO8?mode=MERGE'
+    ```
 
 * You should see a response like this:
     ```json
