@@ -2,11 +2,11 @@
 
 * Build a war file using the [feature/batch-import overlay](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import) and deploy to glassfish
 
-* To test automated:
+* Automated tests:
 
     * Run the [integration tests](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/test/java/edu/harvard/iq/dataverse/api/filesystem/FileRecordJobIT.java)
 
-* To test manually:
+* Manual tests:
 
     * Create a new dataverse and dataset
 
