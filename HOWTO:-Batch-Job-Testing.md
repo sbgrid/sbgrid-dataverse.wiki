@@ -4,7 +4,7 @@
 
 * Automated tests:
 
-    * Run the [integration tests](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/test/java/edu/harvard/iq/dataverse/api/filesystem/FileRecordJobIT.java)
+    * Run the [integration tests](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/test/java/edu/harvard/iq/dataverse/api/filesystem/FileRecordJobIT.java): `mvn test -Dtest=FileRecordJobIT  -DfailIfNoTests=false`
 
 * Manual tests:
 
