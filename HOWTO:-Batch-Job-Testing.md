@@ -1,6 +1,6 @@
 ## Steps
 
-* Build a war file using the [feature/batch-import overlay](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import) and deploy to glassfish
+* Build a war file using the [feature/batch-import overlay](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import) and deploy to glassfish (***Caution***: grab the branch linked to here, not the default branch)
 
 * Automated tests:
 
