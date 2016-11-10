@@ -8,7 +8,9 @@
 
 * Manual tests:
 
-    * Create a new dataverse and dataset
+    * Create a new dataverse and dataset. 
+
+    * Use the new dataset id (e.g., MVKMO8) to manually create a directory under /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2 since it isn't created by Dataverse until files are added.
 
     * Move your test dataset files into the dataverse data directory, within the new dataset folder (e.g., /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/MVKMO8)
 
