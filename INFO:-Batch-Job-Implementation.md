@@ -140,7 +140,7 @@ long jid = jo.start("FileSystemImportJob", props);
 # Starting a job from the API
 
 ```
-http://localhost:8080/api/import/dataset/files?datasetId=doi%3A10.5072%2FFK2%2FBJOYZV&key=mykey
+curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-key' 'http://localhost:8080/api/import/datasets/files/10.5072/FK2/MVKMO8?mode=MERGE'
 ```
 
 # Monitoring jobs
