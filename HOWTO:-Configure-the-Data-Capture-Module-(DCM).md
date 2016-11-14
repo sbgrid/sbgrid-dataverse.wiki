@@ -44,11 +44,11 @@ Set the properties for job-dataDir, job-logDir and any step properties (see: [sr
 
 # 2. dataverse (small d)
 
-## fileUploadMechanisms
+## FileUploadMechanisms
 
 Using the API, you will need to set the list of supported upload protocols by specifying a colon separated list.
 
-Available mechanisms:
+Enumerated mechanisms:
 
 * GUI (default)
 * SWORD
