@@ -41,6 +41,13 @@
 
 * Move your test dataset files into the dataverse data directory, within the new dataset folder (e.g., /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/MVKMO8)
 
+* Create a text file named files.sha that contains the SHA1 for each file (for testing purposes you can use fake SHA values). Copy it to the dataset folder. Example:
+    ```
+    25af68407fab5dc6284a816cdd124b538cf9e68a  kdc_apr11_d3_1_017.img
+    364a062c4141691772e14bc80b4b1f89ed778a52  kdc_apr11_d3_1_002.img
+    e1de238f8a12076bb92bbb94342b8ed66282b854  kdc_apr11_d3_1_018.img
+    71f7203ef8d514a5236767c666979e44e072af37  kdc_apr11_d3_1_008.img
+    ```
 * Execute an import job using the API: 
     ```
     curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-key' 'http://localhost:8080/api/import/datasets/files/10.5072/FK2/MVKMO8?mode=MERGE'
