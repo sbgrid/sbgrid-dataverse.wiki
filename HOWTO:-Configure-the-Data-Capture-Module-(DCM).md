@@ -25,11 +25,10 @@ Set the DataCaptureModuleUrl to “mock” to test the APIs without an implement
 
 ### TODO:
 
-The following configurations are hardcoded and should be made configurable:
+The following configurations are hardcoded (see: [DataCaptureModuleServiceBean](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/dcm-api/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/datacapturemodule/DataCaptureModuleServiceBean.java)) and should be made configurable:
 
-* RsyncUploadRequestPath (e.g., “/ur.py”)
-* RsyncUploadResponsePath (e.g., “/sr.py/” + dataset ID)
-* RsyncUploadResponseWait (e.g., 90 seconds)
+* UploadRequestPath (e.g., “/ur.py”)
+* ScriptRequestPath (e.g., “/sr.py?datasetIdentifier=” + dataset ID)
 
 ## FileSystemImportJob.xml
 
