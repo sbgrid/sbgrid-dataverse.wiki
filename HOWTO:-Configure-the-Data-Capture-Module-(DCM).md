@@ -1,4 +1,4 @@
-# Dataverse (big D)
+# 1. Dataverse (big D)
 
 ## DataCaptureModuleUrl
 
@@ -42,3 +42,35 @@ Set the properties for job-dataDir, job-logDir and any step properties (see: [sr
    <property name="job-logDir" value="/usr/local/glassfish4/glassfish/domains/domain1/logs/batch-jobs/"/>
 </properties>
 ```
+
+# 2. dataverse (small d)
+
+## fileUploadMechanisms
+
+Using the API, you will need to set the list of supported upload protocols by specifying a colon separated list.
+
+Available mechanisms:
+
+* GUI (default)
+* SWORD
+* DROPBOX
+* RSYNC
+* GLOBUS
+* ASPERA
+
+### Example:
+
+```
+curl 'http://localhost:8080/api/dataverses/test1/uploadmechanisms' -X POST -d 'GUI:RSYNC' -H 'Content-type: application/json' -H 'X-Dataverse-key: mykey'
+```
+
+### Response:
+
+```json
+{ 
+    "status": "OK", 
+    "data": ["GUI","RSYNC"] 
+}
+```
+
+ 
