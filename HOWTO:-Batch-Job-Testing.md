@@ -6,7 +6,7 @@ This is meant to assist a developer or QA expert in testing the new code. Batch 
 
 ### 1. War file
 
-* Build a war file using the [feature/batch-import overlay](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import) and deploy to glassfish (***Caution***: grab the branch linked to here, not the default branch)
+* Build a war file using the [3353-batch-job-import](https://github.com/IQSS/dataverse/tree/3353-batch-job-import) branch and deploy to glassfish
 
 ### 2. Automated tests
 
