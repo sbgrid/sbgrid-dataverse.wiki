@@ -13,7 +13,7 @@ GlassFish 4.0 is the reference implementation (RI) for the Java EE 7 specificati
 
 # Big Data Constraints
 
-1. FITS isn't run against imported files (too large, not recognized by FITS) so no media mime types are assigned.
+1. FITS/JHOVE isn't run against imported files (too large, not likely to be recognized) so no media mime types are assigned.
 2. No automatic thumbnails are produced (not efficient for large files or large numbers of files).
 3. Experimental data files should be imported inside a "/data" folder to prevent various Dataverse artifacts from being added (*.cache, etc.), which conflicts with compute needs.
 
