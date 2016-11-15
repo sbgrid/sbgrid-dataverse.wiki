@@ -1,3 +1,7 @@
+# Overview
+
+This is meant to assist a developer or QA expert in testing the new code. Batch job import is not a standalone feature, rather it's a specific dependency for the Data Capture Module (DCM). It's not currently expected that Dataverse users will access this module directly. Instead, the DCM rsync implementation will rely on this.
+
 ## Steps
 
 ### 1. War file
