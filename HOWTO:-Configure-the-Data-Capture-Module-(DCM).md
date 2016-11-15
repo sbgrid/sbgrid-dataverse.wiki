@@ -30,28 +30,6 @@ The following configurations are hardcoded (see: [DataCaptureModuleServiceBean](
 * UploadRequestPath (e.g., “/ur.py”)
 * ScriptRequestPath (e.g., “/sr.py?datasetIdentifier=” + dataset ID)
 
-## FileSystemImportJob.xml
-
-Set the properties for job-dataDir, job-logDir and any step properties (see: [src/main/resources/META-INF/batch-jobs/FileSystemImportJob.xml](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/resources/META-INF/batch-jobs/FileSystemImportJob.xml)).
-
-### Example:
-```xml
-<properties>
-   <property name="job-dataDir" value="/usr/local/glassfish4/glassfish/domains/domain1/files/"/>
-   <property name="job-logDir" value="/usr/local/glassfish4/glassfish/domains/domain1/logs/batch-jobs/"/>
-</properties>
-```
-
-### Where do I find this file so I can modify it?
-
-This file is deployed to the glassfish web application directory (e.g., glassfish/domains/domain1/applications/dataverse) within the WEB-INF/classes directory:
-
-```
-WEB-INF/classes/META-INF/batch-jobs/FileSystemImportJob.xml
-```
-
-You will need to restart the webapp for changes to take effect.
-
 # 2. dataverse (small d)
 
 ## FileUploadMechanisms
