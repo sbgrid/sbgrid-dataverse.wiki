@@ -5,13 +5,17 @@ JSR 352 is part of the Java EE 7 platform and defines the programming model for 
 
 GlassFish 4.0 is the reference implementation (RI) for the Java EE 7 specification and contains the RI for JSR 352. The source code for this RI (JBatch) can be found on [github](https://github.com/WASdev/standards.jsr352.jbatch).
 
-# Constraints
+# General Constraints
 
-Currently, the file import jobs have the following constraints:
-
-1. Must be run by a user with Permission.AddDataset on the dataset
-2. Dataset must be in DatasetVersion.VersionState.DRAFT 
+1. Must be run by a user with Permission.AddDataset on the dataset.
+2. Dataset must be in DatasetVersion.VersionState.DRAFT.
 3. If run more than once, only new files will be added. Nothing is updated or deleted.
+
+# Big Data Constraints
+
+1. FITS isn't run against imported files (too large, not recognized by FITS) so no media mime types are assigned.
+2. No automatic thumbnails are produced (not efficient for large files or large numbers of files).
+3. Experimental data files should be imported inside a "/data" folder to prevent various Dataverse artifacts from being added (*.cache, etc.), which conflicts with compute needs.
 
 # Job specification XML
 The file system import batch job is described in an XML file located at: src/main/resources/META-INF/batch-jobs/FileSystemImportJob.xml
