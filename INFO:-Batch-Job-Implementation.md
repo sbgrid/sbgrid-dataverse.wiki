@@ -148,7 +148,7 @@ curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-ke
 
 ## 1. User notifications
 
-Depositing users are notified in Dataverse about the status of their dataset imports after checksum validation has been called by the DCM implementation).
+A notification is sent to the user used to start the batch job after the batch job has completed. The Data Capture Modules (DCM) implementation will determine who that user is. In addition, the Dataverse admin receives the same notifications.
 
 Example:
 
