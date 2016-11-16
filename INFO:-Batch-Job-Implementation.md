@@ -144,7 +144,7 @@ curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-ke
 
 # Monitoring jobs
 
-## User notifications
+## 1. User notifications
 
 Depositing users are notified in Dataverse about the status of their dataset imports after checksum validation has been called by the DCM implementation).
 
@@ -152,7 +152,7 @@ Example:
 
 [[images/notification.png]]
 
-## Action logs
+## 2. Action logs
 
 Dataverse action log entries are created that contain a copy of the job report in text format in the actionLog table’s info column:
 
@@ -187,7 +187,7 @@ The actionType for the action log record is “Command” and the actionSubType 
 
 ***Note***: This can log may be truncated since the column is constrained to 1024 characters.
 
-## JSON log files
+## 3. JSON log files
 
 JSON log files are also generated and saved to: /usr/local/glassfish4/glassfish/domains/domain1/logs/batch-jobs/
 
