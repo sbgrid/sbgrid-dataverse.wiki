@@ -27,6 +27,8 @@ The import mode defines how importing content is applied to existing content in 
 
 3. `REPLACE` Existing content is not modified. Only new content is added and none is deleted or modified.
 
+See: [ImportMode](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer/ImportMode.java)
+
 # Job specification XML
 The file system import batch job is described in an XML file located at: src/main/resources/META-INF/batch-jobs/FileSystemImportJob.xml
 
