@@ -54,7 +54,7 @@ This is meant to assist a developer or QA expert in testing the new code. Batch 
     ```
 * Execute an import job using the API: 
     ```
-    curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-key' 'http://localhost:8080/api/batch/jobs/import/datasets/files/10.5072/FK2/MVKMO8?mode=MERGE'
+    curl -X POST --header 'Accept: application/json' --header 'X-Dataverse-key: my-key' 'http://localhost:8080/api/batch/jobs/import/datasets/files/10.5072/FK2/MVKMO8?mode=MERGE'
     ```
 
 * You should see a response like this:
