@@ -7,9 +7,10 @@ GlassFish 4.0 is the reference implementation (RI) for the Java EE 7 specificati
 
 # General Constraints
 
-1. Must be run by a user with Permission.AddDataset on the dataset.
-2. Dataset must be in DatasetVersion.VersionState.DRAFT.
-3. If run more than once, only new files will be added. Nothing is updated or deleted.
+1. Must be run by a [user who can issue the UpdateDatasetCommand](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer/filesystem/FileRecordJobListener.java#L169).
+2. Dataset must be in [DatasetVersion.VersionState.DRAFT](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer/filesystem/FileRecordJobListener.java#L251).
+3. It must have only [one version](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer/filesystem/FileRecordJobListener.java#L246).
+4. If run more than once, only new files will be added. Nothing is updated or deleted.
 
 # Big Data Constraints
 
@@ -21,11 +22,11 @@ GlassFish 4.0 is the reference implementation (RI) for the Java EE 7 specificati
 
 The import mode defines how importing content is applied to existing content in the dataset. It's controlled by setting the "mode" job property and defaults to `MERGE`. Only `MERGE` is currently implemented. 
 
-1. `MERGE` Existing content is not modified. Only new content is added and none is deleted or modified.
+1. `MERGE` Default behavior. Existing data files are not deleted or modified. Only new data files are added.
 
-2. `UPDATE` Existing content is updated. Existing content is replaced, new content is added and none is deleted.
+2. `UPDATE` Existing data files are updated. New data files are added. Nothing is deleted.
 
-3. `REPLACE` Existing content is not modified. Only new content is added and none is deleted or modified.
+3. `REPLACE` Existing data files are replaced completely.
 
 See: [ImportMode](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer/ImportMode.java)
 
@@ -35,35 +36,55 @@ The file system import batch job is described in an XML file located at: src/mai
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <job id="FileSystemImportJob" xmlns="http://xmlns.jcp.org/xml/ns/javaee" version="1.0">
+
+    <properties>
+        <property name="job-checksumManifest" value="files.sha"/>
+        <property name="job-checksumType" value="SHA1"/>
+    </properties>
+
     <listeners>
-        <listener ref="fileRecordJobListener"/>
+        <listener ref="fileRecordJobListener">
+            <properties>
+                <property name="checksumManifest" value="#{jobProperties['job-checksumManifest']}"/>
+                <property name="checksumType" value="#{jobProperties['job-checksumType']}"/>
+            </properties>
+        </listener>
     </listeners>
-    <step id="import-files" next="import-checksums">
+
+    <step id="import-files">
         <listeners>
             <listener ref="fileRecordJobListener"/>
         </listeners>
-        <chunk>
+        <chunk checkpoint-policy="item" item-count="50" time-limit="0" skip-limit="0" retry-limit="1">
             <reader ref="fileRecordReader">
                 <properties>
                     <property name="excludes" value="*.DS_Store, *.sha, *.cached"/>
                 </properties>
             </reader>
             <processor ref="fileRecordProcessor"/>
-            <writer ref="fileRecordWriter"/>
-        </chunk>
-    </step>
-    <step id="import-checksums">
-        <chunk>
-            <reader ref="checksumReader">
+            <writer ref="fileRecordWriter">
                 <properties>
-                    <property name="checksumManifest" value="files.sha"/>
-                    <property name="checksumType" value="SHA1"/>
+                    <property name="checksumManifest" value="#{jobProperties['job-checksumManifest']}"/>
+                    <property name="checksumType" value="#{jobProperties['job-checksumType']}"/>
                 </properties>
-            </reader>
-            <processor ref="checksumProcessor"/>
-            <writer ref="checksumWriter"/>
+            </writer>
+            <skippable-exception-classes>
+                <!-- To skip all the exceptions -->
+                <include class="javax.transaction.RollbackException"/>
+                <include class="java.lang.NullPointerException"/>
+                <include class="java.lang.Exception"/>
+                <include class="java.lang.Throwable"/>
+            </skippable-exception-classes>
+            <no-rollback-exception-classes>
+                <!-- To skip all the exceptions -->
+                <include class="javax.transaction.RollbackException"/>
+                <include class="java.lang.NullPointerException"/>
+                <include class="java.lang.Exception"/>
+                <include class="java.lang.Throwable"/>
+            </no-rollback-exception-classes>
         </chunk>
     </step>
+
 </job>
 ```
 
