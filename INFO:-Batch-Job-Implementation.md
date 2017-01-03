@@ -148,6 +148,10 @@ Adds new notification types: FILESYSTEMIMPORT, CHECKSUMIMPORT, CHECKSUMFAIL
     };
 ```
 
+### [3. MailServiceBean](https://github.com/sbgrid/sbgrid-dataverse/blob/develop/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/MailServiceBean.java)
+
+Adds required boilerplate code to support: CHECKSUMFAIL, FILESYSTEMIMPORT and CHECKSUMIMPORT.
+
 # Starting a job from code
 
 ```java
