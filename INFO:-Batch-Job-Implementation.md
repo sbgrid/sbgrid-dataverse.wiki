@@ -16,7 +16,7 @@ GlassFish 4.0 is the reference implementation (RI) for the Java EE 7 specificati
 
 1. FITS/JHOVE isn't run against imported files (too large, not likely to be recognized) so no media mime types are assigned.
 2. No automatic thumbnails are produced (not efficient for large files or large numbers of files).
-3. Experimental data files should be imported inside a "/data" folder to prevent various Dataverse artifacts from being added (*.cache, etc.), which conflicts with compute needs.
+3. Ideally, experimental data files should be imported inside a "/data" folder to prevent various Dataverse artifacts from being added (*.cache, etc.), which conflicts with compute needs.
 
 # Import Mode
 
@@ -90,7 +90,7 @@ The file system import batch job is described in an XML file located at: src/mai
 
 # Job source code
 
-Code implementing the file system and checksum import jobs is located at: [edu.harvard.iq.dataverse.batch.jobs.importer](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer) package.
+Code implementing the file system import jobs is located at: [edu.harvard.iq.dataverse.batch.jobs.importer](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer) package.
 
 
 Code used to create json representations of the batch execution log are located at: [edu.harvard.iq.dataverse.batch.entities](https://github.com/sbgrid/sbgrid-dataverse/tree/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/entities).
@@ -164,6 +164,16 @@ long jid = jo.start("FileSystemImportJob", props);
 ```
 curl -X GET --header 'Accept: application/json' --header 'X-Dataverse-key: my-key' 'http://localhost:8080/api/import/datasets/files/10.5072/FK2/MVKMO8?mode=MERGE'
 ```
+# Overriding default checksum properties
+
+## 1. Checksum manifest file name
+
+The default checksum manifest file name is set as **files.sha** in the job xml. To override it, add a JVM option: `-DchecksumManifest=manifest-md5.txt`
+
+## 2. Checksum type
+
+The default checksum type is set as **SHA1** in the job xml. To override it, add a JVM option: `-DchecksumType=MD5`
+
 
 # Monitoring jobs
 
