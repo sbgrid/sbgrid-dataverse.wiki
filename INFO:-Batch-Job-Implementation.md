@@ -181,6 +181,10 @@ The default checksum manifest file name is set as **files.sha** in the job xml. 
 
 The default checksum type is set as **SHA1** in the job xml. To override it, add a JVM option: `-DchecksumType=MD5`
 
+Example:
+
+[[images/override-checksum-settings.png]]
+
 
 # Monitoring jobs
 
