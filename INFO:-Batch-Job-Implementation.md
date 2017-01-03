@@ -187,38 +187,41 @@ Example:
 
 ## 2. Action logs
 
-Dataverse action log entries are created that contain a copy of the job report in text format in the actionLog table’s info column:
+Dataverse action log entries are created containing a pointer to the full log file for the job. The id column references the job execution id and the info column contains the location of the full job log:
 
 ```
-Job Report:
-===========
-Status: COMPLETED
-Parameters:
-  Name = 120-filesystemimport
-  Execution Id = 8ba9806d-6e37-4ae7-8daf-e717b357db36
-  Data source = /data/dv-files/10.15785/SBGRID/120
-  Skip = 0
-  Limit = N/A
-  Timeout = N/A
-  Strict mode = false
-  Silent mode = true
-  Keep alive = false
-  Jmx mode = false
-Metrics:
-  Start time = 2016-05-16 12:00:28
-  End time = 2016-05-16 12:00:40
-  Duration = 12664ms
-  Total count = 963
-  Skipped count = 0 (0.0%)
-  Filtered count = 1 (0.10384216%)
-  Error count = 0 (0.0%)
-  Success count = 962 (99.89616%)
-  Record processing time average = 13.150571ms
-Result: N/A
+899	OK	FileSystemImportJob	Command	2016-12-21 09:21:21.373000	/usr/local/glassfish4/glassfish/domains/domain1/logs/batch-jobs/job-899.log	2016-12-21 09:21:21.214000	@bb3db07c
 ```
-The actionType for the action log record is “Command” and the actionSubType is either “[job-execution-id]-filesystemimport” or “[job-execution-id]-checksumimport”
 
-***Note***: This can log may be truncated since the column is constrained to 1024 characters.
+The full log looks something like this:
+
+```
+INFO: Job ID = 912
+INFO: Job Name = FileSystemImportJob
+INFO: Job Status = STARTED
+INFO: Dataset Identifier (datasetId=doi:10.5072/FK2/PN3IYE): PN3IYE
+INFO: User Identifier (userId=e30e4ded): @e30e4ded
+INFO: Import mode =  MERGE
+INFO: Locking dataset
+INFO: Checksum type = SHA1 ('checksumType' System property)
+INFO: Checksum manifest = files.sha ('checksumManifest' System property)
+INFO: Reading checksum manifest: /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/PN3IYE/files.sha
+INFO: Checksums found = 1
+INFO: Reading dataset directory: /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/PN3IYE (excluding: *.DS_Store, *.sha, *.cached)
+INFO: Files found = 2
+SEVERE: Checksum mismatch: 1 checksums found in the manifest and 2 files found in the dataset directory.
+INFO: Creating DataFile for: /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/PN3IYE/testfile1.txt
+SEVERE: Unable to find checksum in manifest for: /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/PN3IYE/testfile2.txt
+INFO: Creating DataFile for: /usr/local/glassfish4/glassfish/domains/domain1/files/10.5072/FK2/PN3IYE/testfile2.txt
+INFO: Files read  = 2
+SEVERE: Creating job json: null
+INFO: Removing dataset lock.
+INFO: Job start = Thu Dec 22 15:52:07 EST 2016
+INFO: Job end   = Thu Dec 22 15:52:07 EST 2016
+INFO: Job exit status = COMPLETED
+```
+
+***Note***: Log entries for individual datafile creation are suppressed for [datasets containing more than 20000](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer/filesystem/FileRecordWriter.java#L106) files.
 
 ## 3. JSON log files
 
