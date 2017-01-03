@@ -296,7 +296,7 @@ Example:
 
 ## Job status API
 
-After a job is started, a particular job status can be polled using this API: https://dv.sbgrid.org/api/batch/job/{job-execution-id}
+After a job is started, a particular job status can be polled using this API (requires admin): https://dv.sbgrid.org/api/admin/batch/job/{job-execution-id}
 
 It returns a json response identical to the files in the batch-jobs folder.
 
