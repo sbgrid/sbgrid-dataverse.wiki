@@ -124,6 +124,9 @@ Adds a method to locate DataFiles by storageId and DatasetVersion:
         }
     }
 ```
+
+This is required by [FileRecordProcessor to check if the datafile already exists (skipping it)](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/batch-import/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/batch/jobs/importer/filesystem/FileRecordProcessor.java#L76).
+
 ### [2. UserNotification](https://github.com/sbgrid/sbgrid-dataverse/blob/develop/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/UserNotification.java)
 
 Adds new notification types: FILESYSTEMIMPORT, CHECKSUMIMPORT, CHECKSUMFAIL
