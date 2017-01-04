@@ -20,9 +20,9 @@ You should get a response like this:
 
 ## 2. Create a new dataverse and configure rsync upload support
 
-Specify a colon-separated list of upload protocols. The [supported values](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/dcm-api/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/Dataset.java#L51) are: GUI, SWORD, DROPBOX, RSYNC, GLOBUS, ASPERA
+Specify a colon-separated list of upload protocols. The [supported values](https://github.com/sbgrid/sbgrid-dataverse/blob/feature/dcm-api/mod-sbgrid/src/main/java/edu/harvard/iq/dataverse/Dataset.java#L51) are: ***GUI, SWORD, DROPBOX, RSYNC, GLOBUS, ASPERA***
 
-Only GUI (default), SWORD, DROPBOX and RSYNC are implemented. GLOBUS and ASPERA are additional protocols to be supported by the DCM in the future.
+Only GUI (default), SWORD, DROPBOX and RSYNC are currently implemented. GLOBUS and ASPERA are additional protocols to be supported by the DCM in the future.
 
 ```
 curl --request POST \
