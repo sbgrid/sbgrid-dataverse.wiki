@@ -4,7 +4,7 @@
 curl --request PUT \
   --url 'https://localhost:8080/api/admin/settings/%3ADataCaptureModuleUrl?key=mykey' \
   --header 'content-type: application/json' \
-  --data http://https://datacapture.example.org
+  --data 'https://datacapture.example.org'
 ```
 
 You should get a response like this:
