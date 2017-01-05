@@ -32,7 +32,8 @@ curl --request POST \
   --data GUI:RSYNC
 ```
 
-## 3. 
+## 3. Download and execute the rsync script via the files tab in the UI
+
 
 Example (for the DCM to call for checksum validation / failure messages)
 ```
