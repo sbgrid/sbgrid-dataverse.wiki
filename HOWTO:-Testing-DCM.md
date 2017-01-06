@@ -34,4 +34,4 @@ curl --request POST \
 
 ## 3. Download and execute the rsync script via the files tab in the UI
 
-![](images/rsync-script.png)
+[[images/rsync-script.png]]
